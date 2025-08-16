@@ -1,0 +1,76 @@
+<div class="monitor-page-container">
+      <h1>Student Monitor</h1>
+      
+      <!-- Filters Section -->
+      <div class="filters-section">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>IDs</mat-label>
+          <mat-select multiple [(ngModel)]="selectedIds" (selectionChange)="applyFilters()">
+            <mat-option *ngFor="let id of availableIds" [value]="id">
+              {{ id }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Names</mat-label>
+          <input matInput 
+                 [(ngModel)]="nameFilter" 
+                 (keyup)="applyFilters()"
+                 placeholder="Filter by names...">
+        </mat-form-field>
+        
+        <div class="checkbox-group">
+          <span class="group-label">States:</span>
+          <mat-checkbox [(ngModel)]="showPassed" (change)="applyFilters()">
+            Passed
+          </mat-checkbox>
+          <mat-checkbox [(ngModel)]="showFailed" (change)="applyFilters()">
+            Failed
+          </mat-checkbox>
+        </div>
+      </div>
+      
+      <!-- Monitor Table -->
+      <mat-card>
+        <mat-card-content class="table-container">
+          <table mat-table [dataSource]="filteredMonitorData" class="monitor-table">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let student">{{ student.id }}</td>
+            </ng-container>
+            
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let student">{{ student.name }}</td>
+            </ng-container>
+            
+            <ng-container matColumnDef="average">
+              <th mat-header-cell *matHeaderCellDef>Average</th>
+              <td mat-cell *matCellDef="let student" 
+                  [class.passed]="student.status === 'Passed'"
+                  [class.failed]="student.status === 'Failed'">
+                {{ student.average }}%
+              </td>
+            </ng-container>
+            
+            <ng-container matColumnDef="exams">
+              <th mat-header-cell *matHeaderCellDef>Exams</th>
+              <td mat-cell *matCellDef="let student">{{ student.exams }}</td>
+            </ng-container>
+            
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let student"
+                  [class.passed]="student.status === 'Passed'"
+                  [class.failed]="student.status === 'Failed'">
+                {{ student.status }}
+              </td>
+            </ng-container>
+            
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </div>

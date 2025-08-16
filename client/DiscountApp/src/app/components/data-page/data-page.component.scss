@@ -1,0 +1,58 @@
+.data-page-container {
+      padding: 20px;
+    }
+    
+    .filter-section {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-input {
+      min-width: 300px;
+    }
+    
+    .main-layout {
+      display: flex;
+      gap: 20px;
+      height: 600px;
+    }
+    
+    .grid-section {
+      flex: 3;
+    }
+    
+    .details-section {
+      flex: 1;
+    }
+    
+    .table-container {
+      padding: 0;
+    }
+    
+    .students-table {
+      width: 100%;
+    }
+    
+    .students-table tr {
+      cursor: pointer;
+    }
+    
+    .selected-row {
+      background-color: #e3f2fd;
+    }
+    
+    .details-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    @media (max-width: 768px) {
+      .main-layout {
+        flex-direction: column;
+        height: auto;
+      }
+    }

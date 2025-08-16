@@ -1,0 +1,6 @@
+@DiscountWebApi_HostAddress = http://localhost:5146
+
+GET {{DiscountWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

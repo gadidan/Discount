@@ -1,0 +1,25 @@
+<mat-toolbar color="primary" class="nav-toolbar">
+  <span class="app-title">
+    <mat-icon>school</mat-icon>
+    Discount  SPA
+  </span>
+  <br /><br />
+  <div class="nav-links">
+    <button mat-button routerLink="/data" routerLinkActive="active">
+      <mat-icon>table_view</mat-icon>
+      Data
+    </button>
+    <button mat-button routerLink="/analysis" routerLinkActive="active">
+      <mat-icon>analytics</mat-icon>
+      Analysis
+    </button>
+    <button mat-button routerLink="/monitor" routerLinkActive="active">
+      <mat-icon>monitor</mat-icon>
+      Monitor
+    </button>
+  </div>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

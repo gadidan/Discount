@@ -1,0 +1,183 @@
+<div class="analysis-page-container">
+      <h1>Data Analysis</h1>
+      
+      <!-- Filters Section -->
+      <div class="filters-section">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>IDs</mat-label>
+          <mat-select multiple [(ngModel)]="selectedIds" (selectionChange)="updateSelection()">
+            <mat-option *ngFor="let id of availableIds" [value]="id">
+              {{ id }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Subjects</mat-label>
+          <mat-select multiple [(ngModel)]="selectedSubjects" (selectionChange)="updateSelection()">
+            <mat-option *ngFor="let subject of availableSubjects" [value]="subject">
+              {{ subject }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
+      <!-- Selected Filters Display -->
+      <div class="selected-filters" *ngIf="selectedIds.length > 0 || selectedSubjects.length > 0">
+        <div *ngIf="selectedIds.length > 0">
+          <strong>Selected IDs:</strong>
+          <mat-chip-set>
+            <mat-chip *ngFor="let id of selectedIds" (removed)="removeId(id)" removable>
+              {{ id }}
+              <mat-icon matChipRemove>cancel</mat-icon>
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+        
+        <div *ngIf="selectedSubjects.length > 0">
+          <strong>Selected Subjects:</strong>
+          <mat-chip-set>
+            <mat-chip *ngFor="let subject of selectedSubjects" (removed)="removeSubject(subject)" removable>
+              {{ subject }}
+              <mat-icon matChipRemove>cancel</mat-icon>
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+      </div>
+      
+      <!-- Charts Layout -->
+      <div class="charts-layout">
+        <!-- Top Charts (2 columns) -->
+        <div class="top-charts">
+          <div class="chart-container" 
+               cdkDropList 
+               [cdkDropListData]="charts"
+               (cdkDropListDropped)="onChartDrop($event)"
+               data-position="topLeft">
+            <mat-card class="chart-card" cdkDrag [cdkDragData]="topLeftChart">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>trending_up</mat-icon>
+                  {{ topLeftChart.title }}
+                </mat-card-title>
+                <mat-card-subtitle>{{ topLeftChart.description }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content class="chart-content">
+                <div class="mock-chart">
+                  <div class="chart-placeholder">
+                    <mat-icon>show_chart</mat-icon>
+                    <p>{{ getChartDataSummary('timeAverage') }}</p>
+                    <div class="chart-visual">
+                      <div class="line-chart-mock">
+                        <div *ngFor="let point of getTimeSeriesData()" 
+                             class="chart-point" 
+                             [style.left]="point.x + '%'" 
+                             [style.bottom]="point.y + '%'">
+                        </div>
+                        <div class="chart-line"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+          
+          <div class="chart-container" 
+               cdkDropList 
+               [cdkDropListData]="charts"
+               (cdkDropListDropped)="onChartDrop($event)"
+               data-position="topRight">
+            <mat-card class="chart-card" cdkDrag [cdkDragData]="topRightChart">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>donut_large</mat-icon>
+                  {{ topRightChart.title }}
+                </mat-card-title>
+                <mat-card-subtitle>{{ topRightChart.description }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content class="chart-content">
+                <div class="mock-chart">
+                  <div class="chart-placeholder">
+                    <mat-icon>pie_chart</mat-icon>
+                    <p>{{ getChartDataSummary('subjectAverage') }}</p>
+                    <div class="subject-breakdown">
+                      <div *ngFor="let subject of getSubjectAverages()" class="subject-item">
+                        <span class="subject-name">{{ subject.name }}</span>
+                        <div class="subject-bar">
+                          <div class="subject-fill" 
+                               [style.width]="subject.percentage + '%'"
+                               [style.background-color]="subject.color">
+                          </div>
+                        </div>
+                        <span class="subject-value">{{ subject.average }}%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+        
+        <!-- Bottom Chart -->
+        <div class="bottom-chart-container">
+          <div class="chart-container" 
+               cdkDropList 
+               [cdkDropListData]="charts"
+               (cdkDropListDropped)="onChartDrop($event)"
+               data-position="bottom">
+            <mat-card class="chart-card" cdkDrag [cdkDragData]="bottomChart">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>bar_chart</mat-icon>
+                  {{ bottomChart.title }}
+                </mat-card-title>
+                <mat-card-subtitle>{{ bottomChart.description }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content class="chart-content">
+                <div class="mock-chart">
+                  <div class="chart-placeholder">
+                    <mat-icon>assessment</mat-icon>
+                    <p>{{ getChartDataSummary('studentAverages') }}</p>
+                    <div class="student-averages">
+                      <div *ngFor="let student of getSelectedStudentAverages()" class="student-bar">
+                        <span class="student-label">{{ student.name }} ({{ student.id }})</span>
+                        <div class="bar-container">
+                          <div class="bar-fill" 
+                               [style.width]="student.grade + '%'"
+                               [class.passing]="student.grade >= 65"
+                               [class.failing]="student.grade < 65">
+                          </div>
+                          <span class="bar-value">{{ student.grade }}%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Instructions -->
+      <mat-card class="instructions-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>info</mat-icon>
+            Instructions
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>Drag and Drop:</strong> You can drag any chart to any position to rearrange them.</p>
+          <p><strong>Filters:</strong> Select specific student IDs and subjects to focus your analysis.</p>
+          <p><strong>Charts:</strong></p>
+          <ul>
+            <li><strong>Chart 1:</strong> Shows grade averages over time for selected students</li>
+            <li><strong>Chart 2:</strong> Shows student averages for chosen IDs</li>
+            <li><strong>Chart 3:</strong> Shows grade averages per subject</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+    </div>
